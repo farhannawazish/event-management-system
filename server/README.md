@@ -4,7 +4,7 @@ A beginner-friendly Express and MongoDB REST API for managing college events, st
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 20.19.0 or newer
 - MongoDB running locally, or a MongoDB Atlas connection string
 
 ## Install and run
