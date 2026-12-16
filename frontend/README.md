@@ -24,6 +24,10 @@ The frontend reads `VITE_API_URL` from `.env`. It is set to
 `http://localhost:5000/api` for the supplied backend. Vite proxies that local API
 path during development, so no additional CORS setup is needed.
 
+For deployment, set `VITE_API_URL` in Vercel to the backend API URL, including
+`/api` (for example, `https://your-backend.onrender.com/api`). A backend root URL
+without `/api` is also normalized automatically.
+
 ## Accounts and roles
 
 Public registration creates a student account, matching the API's

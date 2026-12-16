@@ -1,3 +1,4 @@
+import cors from "cors";
 import express from "express";
 import authRoutes from "./routes/authRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
@@ -6,6 +7,15 @@ import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const allowedOrigin =
+        process.env.CORS_ORIGIN || "https://event-management-systems-ten.vercel.app";
+      callback(null, !origin || origin === allowedOrigin);
+    },
+  }),
+);
 app.use(express.json());
 
 app.get("/", (req, res) => {

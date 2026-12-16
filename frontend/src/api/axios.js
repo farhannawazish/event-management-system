@@ -1,11 +1,15 @@
 import axios from "axios";
 
 const configuredBaseURL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const normalizedBaseURL = configuredBaseURL.replace(/\/+$/, "");
+const apiBaseURL = /\/api$/i.test(normalizedBaseURL)
+  ? normalizedBaseURL
+  : `${normalizedBaseURL}/api`;
 // Vite proxies local API calls so the browser does not need backend CORS headers in development.
 const baseURL =
   import.meta.env.DEV && configuredBaseURL === "http://localhost:5000/api"
     ? "/api"
-    : configuredBaseURL;
+    : apiBaseURL;
 
 const api = axios.create({
   baseURL,
