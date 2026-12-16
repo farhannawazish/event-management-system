@@ -34,6 +34,19 @@ A beginner-friendly Express and MongoDB REST API for managing college events, st
    (for example, `https://event-management-systems-ten.vercel.app`). The deployed frontend
    origin is the default when `CORS_ORIGIN` is not set.
 
+## Sample events
+
+To add five upcoming demo events to the database configured by `MONGODB_URI`, run:
+
+```bash
+npm --prefix server run seed
+```
+
+The seed command creates a demo organizer with a random password and adds events only
+when they are not already present. Run it from a trusted environment configured with
+the production `MONGODB_URI` to populate the deployed site; it does not run automatically
+when the server starts.
+
 ## Roles
 
 Public registration always creates a `student` account. This prevents a caller from granting themselves organizer or admin access. Assign those roles through a trusted administrative process in MongoDB. For the example database, after registering the organizer's account, you can run:

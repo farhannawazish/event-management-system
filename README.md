@@ -42,6 +42,9 @@ npm --prefix server start
 
 The API listens on `http://localhost:5000` by default.
 
+To populate the event list with sample events, run `npm --prefix server run seed` from
+the project root after configuring `server/.env`.
+
 ### 2. Start the frontend
 
 In a second terminal, install dependencies and run Vite:
